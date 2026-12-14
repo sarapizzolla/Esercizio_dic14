@@ -11,13 +11,10 @@ public class SalaCinemaTest {
 		System.out.print("Inserisci il numero di spettatori (minimo 1): ");
 		sala.setSpettatori(inputNumeri.nextInt()); //invoco setSpettatori()
 		
-		sala.generaBiglietti(); //1.genero i biglietti
-		sala.assegnaPosti(); //2. li assegno alle tre zone
-		sala.stampaRiepilogo(); //3. stampo il riepilogo
+		sala.assegnaPosti();  //assegno i biglietti alle tre zone
+		sala.stampaRiepilogo(); //stampo il riepilogo
 		
 		inputNumeri.close();
 		System.exit(0);
 	}
 }
-
-

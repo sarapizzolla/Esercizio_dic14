@@ -11,7 +11,6 @@ public class SalaCinema {
 	
 	private int spettatori; //spettatori che entrano in sala
 	
-	private ArrayList<Integer> biglietti = new ArrayList<Integer>();
 	private ArrayList<Integer> sinistra = new ArrayList<Integer>();
 	private ArrayList<Integer> centro = new ArrayList<Integer>();
 	private ArrayList<Integer> destra = new ArrayList<Integer>();
@@ -47,13 +46,7 @@ public class SalaCinema {
 		return spettatori;
 	}
 	
-	public void setBiglietti(int numero) {
-		biglietti.add(numero);
-	}
 	
-	public ArrayList<Integer> getBiglietti() {
-		return biglietti;
-	}
 	
 	public void setSinistra(int biglietto) {
 		//regola: la zona non può superare 100 posti
@@ -88,26 +81,19 @@ public class SalaCinema {
 		return destra;
 	}
 		
-		//1.biglietti numerati
-		public void generaBiglietti() {
-			for (int i = 1; i <= getSpettatori(); i++) {
-				setBiglietti(i);
-			}
-		}
-		
-		//2. assegno i biglietti a rotazione
+		//assegno i biglietti a rotazione
 		public void assegnaPosti() {
 			int turno = 0;
 			
-			for (int i = 0; i < getBiglietti().size(); i++) {
+			for (int biglietto = 1; biglietto <= getSpettatori(); biglietto++) {
 				if (turno == 0) {
-					setCentro(getBiglietti().get(i));
+					setCentro(biglietto);
 				}
 				if (turno == 1) {
-					setSinistra(getBiglietti().get(i));
+					setSinistra(biglietto);
 				}
 				if (turno == 2) {
-					setDestra(getBiglietti().get(i));
+					setDestra(biglietto);
 				}
 				turno++;
 				if (turno == 3) {
@@ -115,21 +101,21 @@ public class SalaCinema {
 				}
 			}
 		}
-		//3. stampo il riepilogo
-			public void stampaRiepilogo() {
-				System.out.print("Zona sinistra:  ");
-					for (int i = 0; i < getSinistra().size(); i++) {
-						System.out.print(getSinistra().get(i) + " ");
+		//stampo il riepilogo
+		public void stampaRiepilogo() {
+			System.out.print("Zona sinistra:  ");
+				for (int i = 0; i < getSinistra().size(); i++) {
+					System.out.print(getSinistra().get(i) + " ");
 					}
-					System.out.println(); //vado a capo
+				System.out.println(); //vado a capo
 				
-				System.out.print("Zona centrale:  ");
+			System.out.print("Zona centrale:  ");
 				for (int i = 0; i < getCentro().size(); i++) {
 					System.out.print(getCentro().get(i) + " ");
 				}
 				System.out.println();
 				
-				System.out.print("Zona destra:    ");
+			System.out.print("Zona destra:    ");
 				for (int i = 0; i < getDestra().size(); i++) {
 					System.out.print(getDestra().get(i) + " ");
 				}
@@ -138,5 +124,5 @@ public class SalaCinema {
 				System.out.println("Assegnati " + getSinistra().size() + " posti a sinistra, " + getCentro().size() + " posti al centro, " + getDestra().size() + " posti a destra;");
 				System.out.println("totale " + getSpettatori() + " spettatori.");
 				
-			}
-		}
+	}
+}

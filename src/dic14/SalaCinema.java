@@ -1,5 +1,6 @@
 package dic14;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class SalaCinema {
@@ -8,92 +9,134 @@ public class SalaCinema {
 	private final int POSTI_ZONA = 100;
 	private final int CAPIENZA = 300;
 	
-	private int spettatori; //spettatori totali
-	private int[] biglietti; //biglietti numerati
+	private int spettatori; //spettatori che entrano in sala
 	
-	private int[] sinistra = new int[POSTI_ZONA]; //biglietti della zona sinistra
-	private int[] centro = new int[POSTI_ZONA]; //...zona centrale
-	private int[] destra = new int[POSTI_ZONA]; //...zona destra 
+	private ArrayList<Integer> biglietti = new ArrayList<Integer>();
+	private ArrayList<Integer> sinistra = new ArrayList<Integer>();
+	private ArrayList<Integer> centro = new ArrayList<Integer>();
+	private ArrayList<Integer> destra = new ArrayList<Integer>();
 	
-	private int postiSinistra = 0; //posti occupati a sinistra
-	private int postiCentro = 0; //...al centro
-	private int postiDestra = 0; //...a destra 
 	
 	Scanner inputNumeri = new Scanner(System.in);
 	
 	public void setSpettatori(int spettatori) {
-		//regola: spettatori da 1 a 300
+		//regola: almeno uno spettatore, entrano solo i primi 300, gli altri restano fuori
 		boolean ancora = true;
 		do {
+			if (spettatori > CAPIENZA) {
+				this.spettatori = CAPIENZA;
+				System.out.println("Sala al completo! Entrano " + CAPIENZA + " spettatori, " + (spettatori - CAPIENZA) + " restano fuori.");
+				ancora = false;
+			} 
+			
 			if (spettatori > 0 && spettatori <= CAPIENZA) {
 				this.spettatori = spettatori;
 				ancora = false;
-			} else {
-				System.out.println("Gli spettatori devono essere da 1 a " + CAPIENZA);
+			}
+			
+			
+			if (spettatori <= 0) { //nessuno spettatore, regola non rispettata
+				System.out.println("Deve esserci almeno uno spettatore");
 				System.out.print("Inserisci il numero di spettatori: ");
 				spettatori = inputNumeri.nextInt();
 			}
 		} while (ancora);
 	} 
 		
-	
 	public int getSpettatori() { 
 		return spettatori;
 	}
-	//1. genero i biglietti numerati
-	public void generaBiglietti() {
-		biglietti = new int[getSpettatori()];
-		for (int i = 0; i < getSpettatori(); i++) {
-			biglietti[i] = i+1;
+	
+	public void setBiglietti(int numero) {
+		biglietti.add(numero);
+	}
+	
+	public ArrayList<Integer> getBiglietti() {
+		return biglietti;
+	}
+	
+	public void setSinistra(int biglietto) {
+		//regola: la zona non può superare 100 posti
+		if (sinistra.size() < POSTI_ZONA) {
+			sinistra.add(biglietto);
 		}
 	}
 	
-	//2.assegno i biglietti a rotazione 
-	public void assegnaPosti() {
-		int turno = 0;
+	public ArrayList<Integer> getSinistra() {
+		return sinistra;
+	}
+	
+	public void setCentro(int biglietto) {
+		//regola: la zona non può superare 100 posti
+		if (centro.size() < POSTI_ZONA) {
+			centro.add(biglietto);
+		}
+	}
+	
+	public ArrayList<Integer> getCentro() {
+		return centro;
+	}
+	
+	public void setDestra(int biglietto) {
+		//regola: la zona non può superare 100 posti
+		if(destra.size() < POSTI_ZONA) {
+			destra.add(biglietto);
+		}
+	}
+	
+	public ArrayList<Integer> getDestra() {
+		return destra;
+	}
 		
-		for (int i = 0; i < biglietti.length; i++) {
-			if (turno == 0) {
-				centro[postiCentro] = biglietti[i];
-				postiCentro++;
+		//1.biglietti numerati
+		public void generaBiglietti() {
+			for (int i = 1; i <= getSpettatori(); i++) {
+				setBiglietti(i);
 			}
-			if (turno == 1) {
-				sinistra[postiSinistra] = biglietti[i];
-				postiSinistra++;
-			}
-			if (turno == 2) {
-				destra[postiDestra] = biglietti[i];
-				postiDestra++;
-			}
+		}
+		
+		//2. assegno i biglietti a rotazione
+		public void assegnaPosti() {
+			int turno = 0;
 			
-			turno++;
-			if (turno == 3) {
-				turno = 0;
+			for (int i = 0; i < getBiglietti().size(); i++) {
+				if (turno == 0) {
+					setCentro(getBiglietti().get(i));
+				}
+				if (turno == 1) {
+					setSinistra(getBiglietti().get(i));
+				}
+				if (turno == 2) {
+					setDestra(getBiglietti().get(i));
+				}
+				turno++;
+				if (turno == 3) {
+					turno = 0;
+				}
 			}
 		}
-	}
-	
-	//3. stampo il riepilogo
-	public void stampaRiepilogo() {
-		System.out.print("Zona sinistra:  ");
-		for (int i = 0; i < postiSinistra; i++) {
-			System.out.print(sinistra[i] + " ");
+		//3. stampo il riepilogo
+			public void stampaRiepilogo() {
+				System.out.print("Zona sinistra:  ");
+					for (int i = 0; i < getSinistra().size(); i++) {
+						System.out.print(getSinistra().get(i) + " ");
+					}
+					System.out.println(); //vado a capo
+				
+				System.out.print("Zona centrale:  ");
+				for (int i = 0; i < getCentro().size(); i++) {
+					System.out.print(getCentro().get(i) + " ");
+				}
+				System.out.println();
+				
+				System.out.print("Zona destra:    ");
+				for (int i = 0; i < getDestra().size(); i++) {
+					System.out.print(getDestra().get(i) + " ");
+				}
+				System.out.println();
+				
+				System.out.println("Assegnati " + getSinistra().size() + " posti a sinistra, " + getCentro().size() + " posti al centro, " + getDestra().size() + " posti a destra;");
+				System.out.println("totale " + getSpettatori() + " spettatori.");
+				
+			}
 		}
-		System.out.println(); //vado a capo
-		
-		System.out.print("Zona centrale:  ");
-		for (int i = 0; i < postiCentro; i++) {
-			System.out.print(centro[i] + " ");
-		}
-		System.out.println();
-		
-		System.out.print("Zona destra:    ");
-		for (int i = 0; i < postiDestra; i++) {
-			System.out.print(destra[i] + " ");
-		}
-		System.out.println();
-		
-		System.out.println("Assegnati " + postiSinistra + " posti a sinistra, " + postiCentro + " posti al centro, " + postiDestra + " posti a destra;");
-		System.out.println("totale " + getSpettatori() + " spettatori.");
-	}
-}

@@ -8,7 +8,7 @@ public class SalaCinemaTest {
 		SalaCinema sala = new SalaCinema(); //istanzio la Sala
 		Scanner inputNumeri = new Scanner(System.in); //Scanner per i numeri 
 		
-		System.out.print("Inserisci il numero di spettatori (da 1 a 300): ");
+		System.out.print("Inserisci il numero di spettatori (minimo 1): ");
 		sala.setSpettatori(inputNumeri.nextInt()); //invoco setSpettatori()
 		
 		sala.generaBiglietti(); //1.genero i biglietti
@@ -19,3 +19,5 @@ public class SalaCinemaTest {
 		System.exit(0);
 	}
 }
+
+
